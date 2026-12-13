@@ -7,9 +7,9 @@ cleanup() {
     rm -f "$FIFO"
 }
 trap cleanup EXIT
-size=$(qarma --entry --width 250 --text='Pick file size in MB' --int='10')
-rate=$(qarma --entry --width 250 --text='Pick frame rate' --int='30')
-codec=$(qarma --list --column='Codec' --text='Pick codec' h264 hevc av1)
+size=$(kdialog --inputbox 'Pick file size in MB' '10')
+rate=$(kdialog --inputbox 'Pick frame rate' '30')
+codec=$(kdialog --menu 'Pick codec' h264 'h264' hevc 'hevc' av1 'av1')
 dbusRef=$(kdialog --title "Video compression" --progressbar "Compressing…" 0)
 FIFO="/tmp/compress-$PID.pid"
 mkfifo "$FIFO"
